@@ -7,13 +7,19 @@ The project demonstrates a practical AI engineering pipeline:
 ```text
 P&ID image
   -> YOLOv5 / OpenCV detection
-  -> line and connection extraction
+  -> approximate line and connection inference
   -> NetworkX knowledge graph
   -> graph validation
   -> Pydantic simulation tool wrapper
-  -> LangGraph judge workflow
+  -> deterministic LangGraph review workflow
   -> simulation-ready JSON and optional adapter code
 ```
+
+## Purpose
+
+This PoC was built to mirror the core technical shape of an AI engineering role focused on converting complex engineering documentation into structured knowledge and simulation-ready model artifacts.
+
+The goal is not to ship a production P&ID digitizer. It is to demonstrate the end-to-end architecture: computer vision ingestion, symbol and line detection, graph construction, validation, agent-style orchestration, and Pydantic tool wrapping. The implementation keeps Agentic RAG, OCR, Neo4j persistence, and LLM-backed review agents as explicit next steps so the current prototype stays focused and easy to evaluate.
 
 ## What It Shows
 
@@ -24,7 +30,7 @@ P&ID image
 - NetworkX knowledge graph construction and transformation.
 - Graph validation for orphan nodes, disconnected components, cycles, entrypoints, sinks, and low-confidence edges.
 - Pydantic-validated simulation tool wrapper.
-- LangGraph supervisor/judge workflow with self-healing suggestions.
+- Deterministic LangGraph supervisor/review workflow with self-healing suggestions.
 - Dockerfile and docker-compose support.
 
 ## Quick Start
@@ -114,7 +120,7 @@ The analyze response includes:
 - `validation`: graph validation report.
 - `simulation_tool_result`: Pydantic tool wrapper validation result.
 - `simulation_code`: generated adapter code stub that validates the model contract.
-- `agent_review`: LangGraph judge verdict, issues, suggestions, and step trace.
+- `agent_review`: LangGraph review verdict, issues, suggestions, and step trace.
 
 ## LangGraph Workflow
 
@@ -126,7 +132,7 @@ supervisor
   -> self_healing
 ```
 
-The current workflow is deterministic and does not call an external LLM. It is structured so an LLM-as-judge or repair agent can be plugged into the same state graph later.
+The current workflow is deterministic and does not call an external LLM. It is structured so LLM-as-judge, repair, or review agents can be plugged into the same state graph later.
 
 ## Project Layout
 
@@ -163,7 +169,7 @@ Implemented:
 - Optional pretrained YOLOv5 detector.
 - OpenCV shape/line fallback.
 - NetworkX graph model.
-- LangGraph judge workflow.
+- Deterministic LangGraph review workflow.
 - Pydantic simulation tool wrapper.
 
 Future work:

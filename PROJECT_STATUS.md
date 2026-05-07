@@ -4,6 +4,8 @@
 
 `P&ID Intelligence PoC` is a working Proof of Concept for converting P&ID-style images into structured graph and simulation artifacts.
 
+The PoC is designed as a compact response to a role focused on LLMs, Knowledge Graphs, Computer Vision, FastAPI, Docker, LangGraph-style orchestration, and Pydantic tool wrapping for engineering-document understanding.
+
 It is intended for technical interview discussion around:
 
 - computer vision for engineering diagrams,
@@ -27,7 +29,7 @@ It is intended for technical interview discussion around:
 | Simulation-ready JSON | Done | Intermediate structured model |
 | Simulation code generation | Done | Python stub targeting `ProcessSystem.validate()` and `ProcessSystem.run()` |
 | Pydantic simulation tool | Done | Validates component/connection payloads |
-| LangGraph workflow | Done | Supervisor, validators, judge, self-healing suggestions |
+| LangGraph workflow | Done | Supervisor, validators, deterministic review, self-healing suggestions |
 | Tests | Done | 3 focused tests passing |
 
 ## PoC-Level / Not Production Yet
@@ -65,7 +67,7 @@ It is intended for technical interview discussion around:
 - Graph model is intentionally explicit and serializable for Neo4j, RAG, or simulation systems.
 - Validation separates detection from engineering correctness.
 - Pydantic wrapper demonstrates how a third-party simulator could be exposed as an agent tool.
-- LangGraph workflow is deterministic today but structured for LLM-as-judge and self-healing extensions.
+- LangGraph workflow is deterministic today but structured for LLM-as-judge, review, and self-healing extensions.
 - Agentic RAG would retrieve datasheets, tag standards, and technical specs as grounding context for graph validation and model generation. LLM-Wiki is a candidate-proposed add-on: an evolving engineering knowledge layer that keeps that retrieved context navigable for agents and human reviewers. Both are intentionally kept out of the current PoC so the CV-to-graph pipeline stays easy to evaluate.
 
 ## Known Limitations
