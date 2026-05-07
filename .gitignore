@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/uploads/*
+!data/uploads/.gitkeep
+data/samples/
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+notebooks/.ipynb_checkpoints/
+models/*.pt
+models/yolov5/

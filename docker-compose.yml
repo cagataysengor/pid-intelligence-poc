@@ -1,0 +1,10 @@
+services:
+  pid-sim-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/uploads:/app/data/uploads
+    env_file:
+      - .env.example
+

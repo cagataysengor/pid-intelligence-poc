@@ -1,0 +1,15 @@
+-r requirements.txt
+torch
+torchvision
+gitpython
+scipy
+psutil
+thop
+pandas
+Pillow
+requests
+tqdm
+PyYAML
+matplotlib
+seaborn
+ultralytics

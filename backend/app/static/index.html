@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P&ID Intelligence PoC</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>P&ID Intelligence PoC</h1>
+            <p>Diagram ingestion to detected symbols, process graph, validation trace, and model artifacts.</p>
+          </div>
+          <span id="status" class="status">Ready</span>
+        </header>
+
+        <section class="panel upload-panel">
+          <div class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff" />
+            <div>
+              <strong>Upload P&ID image</strong>
+              <span>PNG, JPG, WebP, BMP, or TIFF</span>
+            </div>
+          </div>
+          <div class="actions">
+            <select id="sampleSelect" aria-label="Sample diagram">
+              <option value="sample1">Sample 1</option>
+              <option value="sample2">Sample 2</option>
+              <option value="sample3">Sample 3</option>
+            </select>
+            <button id="analyzeButton" type="button" disabled>Analyze</button>
+          </div>
+        </section>
+
+        <section class="grid">
+          <article class="panel preview-panel">
+            <div class="panel-title">
+              <h2>Diagram</h2>
+              <span id="fileName">No file selected</span>
+            </div>
+            <div class="preview-frame">
+              <div class="preview-canvas">
+                <img id="preview" alt="" />
+                <div id="overlay" class="overlay"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h2>Detected Elements</h2>
+              <div class="panel-tools">
+                <span id="detectorSource">Detector: idle</span>
+                <span id="elementCount">0</span>
+              </div>
+            </div>
+            <div id="elements" class="list empty">Waiting for analysis</div>
+          </article>
+
+          <article class="panel graph-panel">
+            <div class="panel-title">
+              <h2>Knowledge Graph</h2>
+              <div class="panel-tools">
+                <span id="edgeCount">0 edges</span>
+                <span class="legend-dot valve"></span><span>valve</span>
+                <span class="legend-dot sensor"></span><span>sensor</span>
+                <span class="legend-dot equipment"></span><span>equipment</span>
+                <button id="copyJsonButton" type="button" disabled>Copy JSON</button>
+                <button id="downloadJsonButton" type="button" disabled>Download JSON</button>
+              </div>
+            </div>
+            <svg id="graph" viewBox="0 0 760 340" role="img" aria-label="Knowledge graph"></svg>
+          </article>
+
+          <article class="panel code-panel">
+            <div class="panel-title">
+              <h2>Generated Adapter Code</h2>
+              <div class="panel-tools">
+                <span id="verdict">Not reviewed</span>
+                <button id="toggleCodeButton" type="button" aria-expanded="true">Hide</button>
+                <button id="copyCodeButton" type="button" disabled>Copy Code</button>
+                <button id="downloadCodeButton" type="button" disabled>Download Code</button>
+              </div>
+            </div>
+            <div id="codeBody" class="collapsible-body">
+              <pre id="code">Run analysis to generate code.</pre>
+            </div>
+          </article>
+
+          <article class="panel json-panel">
+            <div class="panel-title">
+              <h2>Simulation-Ready JSON</h2>
+              <div class="panel-tools">
+                <span id="jsonStatus">No model</span>
+                <button id="toggleJsonButton" type="button" aria-expanded="true">Hide</button>
+              </div>
+            </div>
+            <div id="jsonBody" class="collapsible-body">
+              <pre id="jsonOutput">Run analysis to generate model JSON.</pre>
+            </div>
+          </article>
+
+          <article class="panel validation-panel">
+            <div class="panel-title">
+              <h2>Validation & Agent Trace</h2>
+              <span id="validationStatus">Not run</span>
+            </div>
+            <div id="validationOutput" class="validation-output empty">Run analysis to validate the graph.</div>
+          </article>
+
+          <article class="panel roadmap-panel">
+            <div class="panel-title">
+              <h2>Planned Extensions</h2>
+              <span>Kept outside this PoC</span>
+            </div>
+            <ul class="roadmap-list">
+              <li><strong>OCR:</strong> extract and reconcile equipment tags from real drawings.</li>
+              <li><strong>Agentic RAG + LLM-Wiki:</strong> use retrieved specs/datasheets as grounding context; LLM-Wiki adds an evolving engineering knowledge layer over that context.</li>
+              <li><strong>LLM Review Agents:</strong> plug OpenAI, Anthropic, or Gemini into LangGraph validation, review, and repair nodes.</li>
+              <li><strong>Neo4j:</strong> persist validated graph entities and relationships for downstream queries.</li>
+              <li><strong>Simulator adapter:</strong> connect the exported model to a real domain simulator when requirements are defined.</li>
+            </ul>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script src="/static/samples.js?v=20260507-real-samples"></script>
+    <script src="/static/app.js?v=20260507-real-samples"></script>
+  </body>
+</html>
