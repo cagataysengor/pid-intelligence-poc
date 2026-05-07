@@ -64,6 +64,12 @@ Select `Sample 1`, `Sample 2`, or `Sample 3`, then click `Analyze`; or upload a 
 
 GitHub may not preview the MP4 inside the repository file viewer. The link above points to the raw video asset.
 
+## Screenshots
+
+![P&ID diagram analysis](docs/demo/diagram.png)
+
+![Knowledge graph output](docs/demo/graph.png)
+
 ## Docker
 
 ```bash
@@ -78,12 +84,12 @@ docker compose up --build
 
 ## YOLOv5 P&ID Model
 
-The PoC supports an optional pretrained YOLOv5 detector from:
+The optional pretrained P&ID symbol weights used by this PoC are attributed to:
 
 - https://github.com/ch-hristov/p-id-symbols
 - https://github.com/ch-hristov/p-id-symbols/blob/main/dataset.yaml
 
-YOLOv5 runtime integration uses:
+YOLOv5 runtime integration is based on:
 
 - https://github.com/ultralytics/yolov5
 
