@@ -60,7 +60,9 @@ Select `Sample 1`, `Sample 2`, or `Sample 3`, then click `Analyze`; or upload a 
 
 ## Demo Video
 
-[Watch the PoC walkthrough](docs/demo/pid-intelligence-poc-demo.mp4)
+[Watch or download the PoC walkthrough](https://github.com/cagataysengor/pid-intelligence-poc/raw/main/docs/demo/pid-intelligence-poc-demo.mp4)
+
+GitHub may not preview the MP4 inside the repository file viewer. The link above points to the raw video asset.
 
 ## Docker
 
